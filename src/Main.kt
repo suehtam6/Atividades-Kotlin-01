@@ -1,12 +1,110 @@
-import java.awt.print.Printable
-
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
 
     println("***************** Atividade 01 *****************\n")
 
-    var numeroParImpar = 342
+    var numeroParImpar = 341
+    exercicio1(numeroParImpar)
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 02 *****************\n")
+
+    var numeroStatus = -1
+    exercicio2(numeroStatus)
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 03 *****************\n")
+
+    var idade = 59
+    exercicio3(idade)
+
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 04 *****************")
+
+    val tabuada = 1
+    var inicial = 1
+    var final = 10
+    exercicio4(tabuada, inicial, final)
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 05  *****************")
+
+    var arrayNumerico  = arrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
+    exercicio5(arrayNumerico)
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 06  *****************")
+
+    var numeroMaior  = arrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
+    exercicio6(numeroMaior)
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 07  *****************")
+
+    var inicioNumerico = 10
+    exercicio7(inicioNumerico)
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 08  *****************")
+    var numerosPares = arrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+    exercicio8(numerosPares)
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 09  *****************")
+    var numeroDobro: Double = 2.5
+    var result = dobrarNumero(numeroDobro)
+    println("\nO dobro de $numeroDobro é $result")
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 10  *****************")
+    var media1 = 8.0
+    var media2 = 9.0
+    var media3 = 7.0
+    var resultMedia = mediaAluno(media1, media2, media3)
+    println("\nA média do aluno é: $resultMedia")
+
+    println("\n*************************************************\n")
+
+
+
+    println("\n***************** Atividade 11  *****************")
+    var celsius: Double = 20.4
+    var resultCelsius = celsiusFah(celsius)
+    println("\nA conversão de celsius para Fahrenheit é: ${resultCelsius}F")
+
+    println("\n*************************************************\n")
+}
+
+//01
+fun exercicio1(a:Int) {
+    var numeroParImpar = a
 
     numeroParImpar %= 2
     when (numeroParImpar) {
@@ -14,11 +112,12 @@ fun main() {
         1 -> println("O resultado foi IMPAR $numeroParImpar")
     }
 
-    println("\n*************************************************\n")
+}
 
-    println("\n***************** Atividade 02 *****************\n")
+//02
+fun exercicio2(a:Int) {
 
-    var numeroStatus = 1
+    val numeroStatus = a
 
     if (numeroStatus < 0) {
         println("Número nevativo: $numeroStatus")
@@ -27,12 +126,12 @@ fun main() {
     }else{
         println("ZERO")
     }
+}
 
-    println("\n*************************************************\n")
+//03
+fun exercicio3(a:Int) {
 
-    println("\n***************** Atividade 03 *****************\n")
-
-    var idade = 59
+    val idade = a
 
     if (idade < 12) {
         println("Criança")
@@ -43,14 +142,16 @@ fun main() {
     }else{
         println("Idoso")
     }
+}
 
-    println("\n*************************************************\n")
+//04
+fun exercicio4(a:Int, b:Int, c:Int) {
 
-    println("\n***************** Atividade 04 *****************")
+    val tabuada = a
+    var inicial = b
+    val final = c
 
-    val tabuada = 1
-    var inicial = 1
-    var final = 10
+
     println("\nTabuada do número $tabuada \n")
     while (inicial <= final) {
         println("$tabuada * $inicial = ${tabuada * inicial}\n")
@@ -58,67 +159,41 @@ fun main() {
         inicial++
 
     }
+}
 
-    println("\n*************************************************\n")
+//05
+fun exercicio5(a:Array<Int>) {
 
-    println("\n***************** Atividade 05  *****************")
-
-    var arrayNumerico  = arrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
-    var resultSoma = arrayNumerico.sum()
+    var resultSoma = a.sum()
     println("\nO resultado da soma do ARRAY foi: $resultSoma")
+}
 
-    println("\n*************************************************\n")
+//06
+fun exercicio6(a:Array<Int>) {
 
-    println("\n***************** Atividade 06  *****************")
+    println("\nMaior número encontrado: ${a.maxOrNull()}")
+}
 
-    var numeroMaior  = arrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
-    println("\nMaior número encontrado: ${numeroMaior.maxOrNull()}")
+//07
+fun exercicio7(a:Int){
 
-    println("\n*************************************************\n")
+    var inicioNumerico = a
 
-    println("\n***************** Atividade 07  *****************")
-
-    var inicioNumerico = 10
     println("\nContagem Regressiva\n")
-    while (inicioNumerico >= 1) {
+    while (inicioNumerico >= 0) {
         println(inicioNumerico)
         inicioNumerico--
     }
 
-    println("\n*************************************************\n")
-
-    println("\n***************** Atividade 08  *****************")
-    var numerosPares = arrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
-    var pegarNumero = numerosPares.filter { it % 2 == 0 }
-    println("\nA soma somente dos números PAR é: ${pegarNumero.sum()}")
-
-    println("\n*************************************************\n")
-
-
-    println("\n***************** Atividade 09  *****************")
-    var numeroDobro: Double = 2.5
-    var result = dobrarNumero(numeroDobro)
-    println("\nO dobro de $numeroDobro é $result")
-
-    println("\n*************************************************\n")
-
-    println("\n***************** Atividade 10  *****************")
-    var media1 = 10.0
-    var media2 = 20.0
-    var media3 = 30.0
-    var resultMedia = mediaAluno(media1, media2, media3)
-    println("\nA média do aluno é: $resultMedia")
-
-    println("\n*************************************************\n")
-
-    println("\n***************** Atividade 11  *****************")
-    var celsius: Double = 20.4
-    var resultCelsius = celsiusFah(celsius)
-    println("\nA conversão de celsius para Fahrenheit é: ${resultCelsius}F")
-
-    println("\n*************************************************\n")
 }
 
+//08
+fun exercicio8(a:Array<Int>) {
+
+    var pegarNumero = a.filter { it % 2 == 0 }
+    println("\nA soma somente dos números PAR é: ${pegarNumero.sum()}")
+
+}
 
 
 //09
@@ -136,3 +211,5 @@ fun celsiusFah(c: Double): Double {
     var F = (c * 1.8) + 32
     return F
 }
+
+
